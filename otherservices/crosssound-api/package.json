@@ -1,0 +1,7 @@
+{
+	"name": "crosssound-api",
+	"version": "1.0.0",
+	"description": "CrossSound's local remote-control REST API (playback commands + now-playing state + SoundCloud library), shared by the Stream Deck and Xbox Game Bar bridges.",
+	"main": "index.js",
+	"private": true
+}

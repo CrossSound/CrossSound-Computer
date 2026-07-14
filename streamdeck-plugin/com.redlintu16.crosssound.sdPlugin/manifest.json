@@ -1,0 +1,88 @@
+{
+	"$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+	"Name": "CrossSound",
+	"Version": "1.1.0.0",
+	"Author": "RedLintu16",
+	"UUID": "com.redlintu16.crosssound",
+	"Description": "Control CrossSound — play/pause, skip, like, a volume dial and a now-playing touch strip (album art, progress bar, countdown).",
+	"Category": "CrossSound",
+	"CategoryIcon": "imgs/plugin/category-icon",
+	"Icon": "imgs/plugin/marketplace",
+	"SDKVersion": 2,
+	"Software": {
+		"MinimumVersion": "6.5"
+	},
+	"OS": [
+		{ "Platform": "windows", "MinimumVersion": "10" },
+		{ "Platform": "mac", "MinimumVersion": "12" }
+	],
+	"Nodejs": {
+		"Version": "20",
+		"Debug": "enabled"
+	},
+	"CodePath": "bin/plugin.js",
+	"Actions": [
+		{
+			"Name": "Play / Pause",
+			"UUID": "com.redlintu16.crosssound.playpause",
+			"Icon": "imgs/actions/playpause/icon",
+			"Tooltip": "Toggle playback in CrossSound",
+			"Controllers": ["Keypad"],
+			"States": [
+				{ "Image": "imgs/actions/playpause/play", "TitleAlignment": "bottom" },
+				{ "Image": "imgs/actions/playpause/pause", "TitleAlignment": "bottom" }
+			]
+		},
+		{
+			"Name": "Next Track",
+			"UUID": "com.redlintu16.crosssound.next",
+			"Icon": "imgs/actions/next/icon",
+			"Tooltip": "Skip to the next track",
+			"Controllers": ["Keypad"],
+			"States": [
+				{ "Image": "imgs/actions/next/key" }
+			]
+		},
+		{
+			"Name": "Previous Track",
+			"UUID": "com.redlintu16.crosssound.previous",
+			"Icon": "imgs/actions/previous/icon",
+			"Tooltip": "Go to the previous track",
+			"Controllers": ["Keypad"],
+			"States": [
+				{ "Image": "imgs/actions/previous/key" }
+			]
+		},
+		{
+			"Name": "Like / Unlike",
+			"UUID": "com.redlintu16.crosssound.like",
+			"Icon": "imgs/actions/like/icon",
+			"Tooltip": "Like or unlike the current track",
+			"Controllers": ["Keypad"],
+			"States": [
+				{ "Image": "imgs/actions/like/unliked", "TitleAlignment": "bottom" },
+				{ "Image": "imgs/actions/like/liked", "TitleAlignment": "bottom" }
+			]
+		},
+		{
+			"Name": "Now Playing",
+			"UUID": "com.redlintu16.crosssound.nowplaying",
+			"Icon": "imgs/actions/nowplaying/icon",
+			"Tooltip": "Now playing display + volume dial. Add to all four dials for a full-width progress bar.",
+			"PropertyInspectorPath": "ui/now-playing.html",
+			"Controllers": ["Encoder"],
+			"Encoder": {
+				"layout": "layouts/now-playing.json",
+				"StackColor": "#ff5500",
+				"TriggerDescription": {
+					"Rotate": "Volume",
+					"Push": "Play / Pause",
+					"Touch": "Play / Pause"
+				}
+			},
+			"States": [
+				{ "Image": "imgs/actions/nowplaying/icon" }
+			]
+		}
+	]
+}

@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https:; img-src https: data:; media-src https: blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https: data:; worker-src blob: 'self';" />
+  <title class="titleSongArtist"></title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="video-js.min.css" />
+</head>
+<body class="app-body">
+
+  <!-- Custom titlebar (frameless window drag region) -->
+  <div id="titlebar">
+    <span id="titlebar-title">CrossSound</span>
+    <div id="back-forward">
+      <button id="back-btn" class="titlebar-btn" title="Back">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <button id="forward-btn" class="titlebar-btn" title="Forward">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
+    <div id="titlebar-controls">
+      <button id="btn-themes" class="titlebar-btn" title="Themes">
+        <svg width="14" height="14" viewBox="0 0 1200 1200" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+          <path d="m731.24 379.16c52.934 0 96-43.066 96-96 0-52.934-43.066-96-96-96-52.934 0-96 43.066-96 96 0 52.934 43.059 96 96 96z"/>
+          <path d="m731.24 820.85c-52.934 0-96 43.066-96 96s43.066 96 96 96c52.934 0 96-43.066 96-96s-43.066-96-96-96z"/>
+          <path d="m283.16 372.76c-52.934 0-96 43.066-96 96 0 52.934 43.066 96 96 96 52.934 0 96-43.066 96-96 0-52.934-43.066-96-96-96z"/>
+          <path d="m468.76 187.16c-52.934 0-96 43.066-96 96 0 52.934 43.066 96 96 96 52.934 0 96-43.066 96-96 0-52.934-43.059-96-96-96z"/>
+          <path d="m820.84 468.76c0 52.934 43.066 96 96 96 52.934 0 96-43.066 96-96 0-52.934-43.066-96-96-96-52.934 0-96 43.066-96 96z"/>
+          <path d="m916.84 635.24c-52.934 0-96 43.066-96 96 0 52.934 43.066 96 96 96 52.934 0 96-43.066 96-96 0-52.93-43.066-96-96-96z"/>
+          <path d="m600 12c-324.23 0-588 263.77-588 588 0 82.129 16.738 161.77 49.754 236.72 6.3828 14.496 19.512 24.91 35.09 27.828 15.613 2.9414 31.586-2.0273 42.781-13.246l45.996-46.008c33.938-33.926 79.414-53.375 124.8-53.375 38.305 0 73.297 13.895 98.52 39.121 27.133 27.145 40.969 64.906 38.93 106.37-2.125 43.234-21.012 84.758-53.195 116.95l-46.008 46.02c-11.207 11.207-16.152 27.215-13.234 42.781 2.9141 15.562 13.332 28.703 27.828 35.09 74.977 33.008 154.62 49.746 236.74 49.746 324.23 0 588-263.77 588-588s-263.77-588-588-588zm0 1080c-44.387 0-87.898-5.832-130.04-17.41 44.566-47.977 70.691-108.82 73.812-172.48 3.3711-68.855-20.387-132.41-66.926-178.95-43.355-43.355-102.46-67.246-166.4-67.246-67.223 0-134.06 26.891-185.02 74.125-11.582-42.148-17.426-85.66-17.426-130.05 0-271.29 220.71-492 492-492s492 220.71 492 492-220.71 492-492 492z"/>
+        </svg>
+      </button>
+      <button id="btn-settings" class="titlebar-btn" title="Settings">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </button>
+      <button id="btn-minimize" class="titlebar-btn" title="Minimize">
+        <svg viewBox="0 0 10 1" width="12" height="1"><rect width="10" height="1" fill="currentColor"/></svg>
+      </button>
+      <button id="btn-maximize" class="titlebar-btn" title="Maximize">
+        <svg viewBox="0 0 10 10" width="11" height="11"><rect width="9" height="9" x="0.5" y="0.5" fill="none" stroke="currentColor" stroke-width="1"/></svg>
+      </button>
+      <button id="btn-close" class="titlebar-btn titlebar-close" title="Close">
+        <svg viewBox="0 0 10 10" width="11" height="11"><line x1="0" y1="0" x2="10" y2="10" stroke="currentColor" stroke-width="1.5"/><line x1="10" y1="0" x2="0" y2="10" stroke="currentColor" stroke-width="1.5"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Toasts -->
+  <div id="theme-notification" class="theme-toast"></div>
+  <div id="toast-container"></div>
+
+  <!-- Login screen -->
+  <div id="screen-login" class="screen">
+    <div style="width:380px">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:18px">
+        <span class="nav-logo-mark" style="height:28px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32.5 14.126"><mask id="plus-cutout-login" maskUnits="userSpaceOnUse" x="0" y="0" width="32.5" height="14.126"><rect x="0" y="0" width="32.5" height="14.126" fill="#ffffff"/><rect x="21.3" y="7.3" width="5.6" height="1.3" rx="0.35" fill="#000000"/><rect x="23.45" y="5.15" width="1.3" height="5.6" rx="0.35" fill="#000000"/></mask><path mask="url(#plus-cutout-login)" fill="#FF5500" d="M0.2,8.5L0,10.3l0.2,1.8c0,0.1,0.1,0.1,0.1,0.1c0.1,0,0.1-0.1,0.1-0.1l0.3-1.8L0.4,8.5c0-0.1-0.1-0.1-0.1-0.1S0.2,8.4,0.2,8.5 M1.4,7.4l-0.3,2.9l0.3,2.9c0,0.1,0.1,0.1,0.1,0.1c0.1,0,0.1-0.1,0.1-0.1L2,10.3L1.6,7.4c0-0.1-0.1-0.1-0.1-0.1c0,0,0,0,0,0C1.5,7.3,1.4,7.4,1.4,7.4 M5.2,7L5,10.3l0.2,3.5c0,0.1,0.1,0.2,0.2,0.2s0.2-0.1,0.2-0.2L6,10.3L5.7,7c0-0.1-0.1-0.2-0.2-0.2C5.3,6.8,5.2,6.9,5.2,7 M2.7,6.8l-0.3,3.5l0.3,3.3c0,0.1,0.1,0.2,0.2,0.2c0,0,0.1-0.1,0.1-0.2l0.3-3.3L3,6.8c0-0.1-0.1-0.2-0.2-0.2C2.8,6.7,2.7,6.7,2.7,6.8 M3.9,6.7l-0.3,3.6l0.3,3.4c0,0.1,0.1,0.2,0.2,0.2s0.2-0.1,0.2-0.2l0.3-3.4L4.3,6.7c0-0.1-0.1-0.2-0.2-0.2S4,6.6,3.9,6.7 M6.5,4.9l-0.3,5.4l0.3,3.5c0,0.1,0.1,0.2,0.2,0.2C6.9,14,7,13.9,7,13.8l0.3-3.5L7,4.9c0-0.1-0.1-0.2-0.2-0.2C6.6,4.7,6.5,4.8,6.5,4.9 M7.8,3.7l-0.2,6.6l0.2,3.5c0,0.2,0.1,0.3,0.3,0.3c0.1,0,0.3-0.1,0.3-0.3l0.3-3.5L8.4,3.7c0-0.2-0.1-0.3-0.3-0.3C7.9,3.4,7.8,3.5,7.8,3.7 M13.1,3.4l-0.2,6.9l0.2,3.3c0,0.2,0.2,0.4,0.4,0.4s0.4-0.2,0.4-0.4l0.2-3.3l-0.2-7c0-0.2-0.2-0.4-0.4-0.4C13.2,3,13.1,3.1,13.1,3.4 M9.1,3.1l-0.2,7.2l0.2,3.4c0,0.2,0.1,0.3,0.3,0.3c0.2,0,0.3-0.1,0.3-0.3l0.2-3.4L9.7,3.1c0-0.2-0.1-0.3-0.3-0.3C9.2,2.8,9.1,3,9.1,3.1 M11.7,3.1l-0.2,7.2l0.2,3.4c0,0.2,0.2,0.4,0.4,0.4c0.2,0,0.4-0.2,0.4-0.4l0.2-3.4l-0.2-7.2c0-0.2-0.2-0.4-0.4-0.4C11.9,2.7,11.7,2.9,11.7,3.1 M10.4,2.9l-0.2,7.4l0.2,3.4c0,0.2,0.1,0.3,0.3,0.3s0.3-0.1,0.3-0.3l0.2-3.4L11,2.9c0-0.2-0.2-0.3-0.3-0.3C10.6,2.6,10.4,2.7,10.4,2.9 M14.4,2l-0.2,8.3l0.2,3.3c0,0.2,0.2,0.4,0.4,0.4s0.4-0.2,0.4-0.4l0.2-3.3L15.2,2c0-0.2-0.2-0.4-0.4-0.4S14.4,1.8,14.4,2 M15.8,1.3l-0.2,9l0.2,3.3c0,0.2,0.2,0.4,0.4,0.4c0.2,0,0.4-0.2,0.4-0.4l0.2-3.3l-0.2-9c0-0.2-0.2-0.4-0.4-0.4c0,0-0.1,0-0.1,0C15.9,0.9,15.8,1.1,15.8,1.3 M17.4,0.4C17.1,0.5,17,0.6,17,0.9v12.7c0,0.2,0.2,0.4,0.4,0.5h11.1c2.2,0,4-1.8,4-4c0-2.2-1.8-4-4-4c-0.5,0-1.1,0.1-1.5,0.3C26.7,2.8,23.7,0,20,0c-0.2,0-0.3,0-0.5,0C18.8,0,18.1,0.2,17.4,0.4"/></svg></span>
+        <h1 style="font-size:22px;font-weight:800;margin:0;letter-spacing:-0.01em">CrossSound</h1>
+      </div>
+      <button id="btn-login" class="btn-sm" style="width:100%;background:var(--ink);color:white;border:none;padding:10px;margin-bottom:14px">Sign in with SoundCloud</button>
+      <div style="font-size:12px;color:var(--muted);text-align:center;margin:8px 0">or paste session manually</div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <label style="font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.08em">OAuth Token</label>
+        <input id="input-oauth" class="setting-input" type="text" placeholder="2-XXXXX-XXXXXXXXX-XXXXXXXXXXXXXXXX" />
+        <label style="font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.08em">Client ID</label>
+        <input id="input-cid" class="setting-input" type="text" placeholder="xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" />
+      </div>
+      <button id="btn-session-save" class="btn-sm" style="width:100%;margin-top:14px">Sign In with Session</button>
+      <button id="btn-open-sc" class="btn-sm" style="width:100%;margin-top:8px">Login with SoundCloud</button>
+      <details style="margin-top:10px;font-size:12px;color:var(--muted)">
+        <summary style="cursor:pointer;user-select:none">How to get these?</summary>
+        <div style="margin-top:8px;line-height:1.55">
+          <p style="margin:0 0 6px"><strong>Desktop:</strong> Open SoundCloud in your browser, open DevTools console (F12), and run:</p>
+          <code style="display:block;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius-sm);padding:8px 10px;font-size:11px;font-family:ui-monospace,monospace;word-break:break-all;user-select:text;cursor:text;color:var(--ink-2)">(()=&gt;{const t=document.cookie.split('; ').find(c=&gt;c.startsWith('oauth_token='))?.split('=')[1];const cid=performance.getEntriesByType('resource').map(r=&gt;{try{return new URL(r.name).searchParams.get('client_id')}catch{}}).find(Boolean);copy(JSON.stringify({oauth_token:t,client_id:cid}));console.log('Copied!',{oauth_token:t,client_id:cid})})()</code>
+          <p style="margin:8px 0 0"><strong>Android:</strong> Tap "Open SoundCloud to log in", log in there, then come back and paste your credentials above.</p>
+        </div>
+      </details>
+      <div id="grabbed-creds" class="hidden" style="margin-top:12px;padding:12px;background:var(--surface-2);border-radius:var(--radius);font-size:12px">
+        <p style="font-weight:600;color:#22c55e;margin:0 0 8px">Credentials grabbed!</p>
+        <div style="margin-bottom:6px"><span style="font-size:10px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.06em">OAuth</span><br><span id="grabbed-oauth" style="font-family:monospace;word-break:break-all"></span></div>
+        <div><span style="font-size:10px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.06em">Client ID</span><br><span id="grabbed-cid" style="font-family:monospace;word-break:break-all"></span></div>
+        <button id="btn-use-grabbed" class="btn-sm" style="width:100%;margin-top:10px">Use these to sign in</button>
+      </div>
+      <p id="login-error" class="hidden" style="color:#dc2626;font-size:13px;margin-top:10px"></p>
+    </div>
+  </div>
+
+  <!-- Main app -->
+  <div id="screen-app" class="screen hidden">
+
+    <!-- TOP NAV (was #sidebar) -->
+    <nav id="sidebar">
+      <a href="#" class="nav-logo" data-view="discover">
+        <span class="nav-logo-mark" id="logo-mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32.5 14.126"><mask id="plus-cutout-nav" maskUnits="userSpaceOnUse" x="0" y="0" width="32.5" height="14.126"><rect x="0" y="0" width="32.5" height="14.126" fill="#ffffff"/><rect x="21.3" y="7.3" width="5.6" height="1.3" rx="0.35" fill="#000000"/><rect x="23.45" y="5.15" width="1.3" height="5.6" rx="0.35" fill="#000000"/></mask><path mask="url(#plus-cutout-nav)" d="M0.2,8.5L0,10.3l0.2,1.8c0,0.1,0.1,0.1,0.1,0.1c0.1,0,0.1-0.1,0.1-0.1l0.3-1.8L0.4,8.5c0-0.1-0.1-0.1-0.1-0.1S0.2,8.4,0.2,8.5 M1.4,7.4l-0.3,2.9l0.3,2.9c0,0.1,0.1,0.1,0.1,0.1c0.1,0,0.1-0.1,0.1-0.1L2,10.3L1.6,7.4c0-0.1-0.1-0.1-0.1-0.1c0,0,0,0,0,0C1.5,7.3,1.4,7.4,1.4,7.4 M5.2,7L5,10.3l0.2,3.5c0,0.1,0.1,0.2,0.2,0.2s0.2-0.1,0.2-0.2L6,10.3L5.7,7c0-0.1-0.1-0.2-0.2-0.2C5.3,6.8,5.2,6.9,5.2,7 M2.7,6.8l-0.3,3.5l0.3,3.3c0,0.1,0.1,0.2,0.2,0.2c0,0,0.1-0.1,0.1-0.2l0.3-3.3L3,6.8c0-0.1-0.1-0.2-0.2-0.2C2.8,6.7,2.7,6.7,2.7,6.8 M3.9,6.7l-0.3,3.6l0.3,3.4c0,0.1,0.1,0.2,0.2,0.2s0.2-0.1,0.2-0.2l0.3-3.4L4.3,6.7c0-0.1-0.1-0.2-0.2-0.2S4,6.6,3.9,6.7 M6.5,4.9l-0.3,5.4l0.3,3.5c0,0.1,0.1,0.2,0.2,0.2C6.9,14,7,13.9,7,13.8l0.3-3.5L7,4.9c0-0.1-0.1-0.2-0.2-0.2C6.6,4.7,6.5,4.8,6.5,4.9 M7.8,3.7l-0.2,6.6l0.2,3.5c0,0.2,0.1,0.3,0.3,0.3c0.1,0,0.3-0.1,0.3-0.3l0.3-3.5L8.4,3.7c0-0.2-0.1-0.3-0.3-0.3C7.9,3.4,7.8,3.5,7.8,3.7 M13.1,3.4l-0.2,6.9l0.2,3.3c0,0.2,0.2,0.4,0.4,0.4s0.4-0.2,0.4-0.4l0.2-3.3l-0.2-7c0-0.2-0.2-0.4-0.4-0.4C13.2,3,13.1,3.1,13.1,3.4 M9.1,3.1l-0.2,7.2l0.2,3.4c0,0.2,0.1,0.3,0.3,0.3c0.2,0,0.3-0.1,0.3-0.3l0.2-3.4L9.7,3.1c0-0.2-0.1-0.3-0.3-0.3C9.2,2.8,9.1,3,9.1,3.1 M11.7,3.1l-0.2,7.2l0.2,3.4c0,0.2,0.2,0.4,0.4,0.4c0.2,0,0.4-0.2,0.4-0.4l0.2-3.4l-0.2-7.2c0-0.2-0.2-0.4-0.4-0.4C11.9,2.7,11.7,2.9,11.7,3.1 M10.4,2.9l-0.2,7.4l0.2,3.4c0,0.2,0.1,0.3,0.3,0.3s0.3-0.1,0.3-0.3l0.2-3.4L11,2.9c0-0.2-0.2-0.3-0.3-0.3C10.6,2.6,10.4,2.7,10.4,2.9 M14.4,2l-0.2,8.3l0.2,3.3c0,0.2,0.2,0.4,0.4,0.4s0.4-0.2,0.4-0.4l0.2-3.3L15.2,2c0-0.2-0.2-0.4-0.4-0.4S14.4,1.8,14.4,2 M15.8,1.3l-0.2,9l0.2,3.3c0,0.2,0.2,0.4,0.4,0.4c0.2,0,0.4-0.2,0.4-0.4l0.2-3.3l-0.2-9c0-0.2-0.2-0.4-0.4-0.4c0,0-0.1,0-0.1,0C15.9,0.9,15.8,1.1,15.8,1.3 M17.4,0.4C17.1,0.5,17,0.6,17,0.9v12.7c0,0.2,0.2,0.4,0.4,0.5h11.1c2.2,0,4-1.8,4-4c0-2.2-1.8-4-4-4c-0.5,0-1.1,0.1-1.5,0.3C26.7,2.8,23.7,0,20,0c-0.2,0-0.3,0-0.5,0C18.8,0,18.1,0.2,17.4,0.4"/></svg></span>
+        <span id="wordmark">CrossSound</span>
+      </a>
+      <ul>
+        <li><a href="#" data-view="discover"  class="nav-link active">Discover</a></li>
+        <li><a href="#" data-view="stream"    class="nav-link">Feed</a></li>
+        <li><a href="#" data-view="likes"     class="nav-link">Likes</a></li>
+        <li><a href="#" data-view="playlists" class="nav-link">Playlists</a></li>
+      </ul>
+
+      <!-- User avatar (circular) — clicking toggles dropdown -->
+      <div id="user-info">
+        <img id="user-avatar" src="" alt="" />
+        <div>
+          <span id="user-name"></span>
+          <div id="user-stats" class="hidden"></div>
+        </div>
+        <span id="user-chevron">&#8964;</span>
+      </div>
+      <div id="profile-dropdown" class="hidden">
+        <div id="dropdown-header">
+          <span id="dropdown-username">user</span>
+          <span id="dropdown-spacer"> | </span>
+          <span id="dropdown-badge"></span>
+        </div>
+        <a href="#" data-view="history"        class="nav-link">My Tracks</a>
+        <a href="#" data-view="following"      class="nav-link">Following</a>
+        <a href="#" data-view="who-to-follow"  class="nav-link">Who to follow</a>
+        <button id="btn-logout" class="nav-link" style="text-align:left;background:none;border:none;cursor:pointer;color:var(--muted)">Sign out</button>
+      </div>
+    </nav>
+
+    <!-- Main content -->
+    <main id="content">
+
+      <!-- Search controls (positioned over the nav by CSS — no visible topbar) -->
+      <header id="topbar">
+        <input id="search-input" type="text" placeholder="Search tracks, playlists, people..." />
+        <button id="btn-search-clear" title="Clear search" aria-label="Clear search">&#10005;</button>
+        <button id="btn-search" title="Search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+      </header>
+
+      <!-- Views -->
+      <div id="view-discover" class="view"><div class="page-head"><h1 class="page-title">Good <span id="greeting-period">evening</span>, <span id="greeting-name">there</span></h1><p class="page-sub">Fresh mixes, trending tracks, and stations tuned to your week.</p></div><div id="discover-content"></div></div>
+
+      <div id="view-stream" class="view hidden">
+        <h2>Feed</h2>
+        <div id="stream-list" class="track-list"></div>
+        <button id="btn-stream-more" class="btn-more hidden">Load more</button>
+      </div>
+
+      <div id="view-likes" class="view hidden">
+        <h2>Liked Tracks</h2>
+        <div id="likes-list" class="track-list"></div>
+        <button id="btn-likes-more" class="btn-more hidden">Load more</button>
+      </div>
+
+      <div id="view-playlists" class="view hidden">
+        <h2>Playlists</h2>
+        <div id="playlists-list" class="playlist-list"></div>
+      </div>
+
+      <div id="view-radio" class="view hidden">
+        <h2>Radio</h2>
+        <div id="radio-idle">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:14px">
+            <span style="line-height:1;color:var(--orange)"><svg width="72" height="72" viewBox="0 0 24 24" fill="currentColor"><path d="M18.6 6.62c-1.44 0-2.8.56-3.77 1.53L12 10.66 10.48 12h.01L7.8 14.39c-.64.64-1.49.99-2.4.99-1.87 0-3.39-1.51-3.39-3.38S3.53 8.62 5.4 8.62c.91 0 1.76.35 2.44 1.03l1.13 1 1.51-1.34L9.22 8.2C8.2 7.18 6.84 6.62 5.4 6.62 2.42 6.62 0 9.04 0 12s2.42 5.38 5.4 5.38c1.44 0 2.8-.56 3.77-1.53l2.83-2.5.01.01L13.52 12h-.01l2.69-2.39c.64-.64 1.49-.99 2.4-.99 1.87 0 3.39 1.51 3.39 3.38s-1.52 3.38-3.39 3.38c-.9 0-1.76-.35-2.44-1.03l-1.14-1.01-1.51 1.34 1.27 1.12c1.02 1.01 2.37 1.57 3.82 1.57 2.98 0 5.4-2.41 5.4-5.38s-2.42-5.38-5.4-5.38z"/></svg></span>
+            <p style="font-size:14px;color:var(--muted);margin:0;white-space:nowrap;display:flex;align-items:center;gap:4px">Click <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0"><path d="M18.6 6.62c-1.44 0-2.8.56-3.77 1.53L12 10.66 10.48 12h.01L7.8 14.39c-.64.64-1.49.99-2.4.99-1.87 0-3.39-1.51-3.39-3.38S3.53 8.62 5.4 8.62c.91 0 1.76.35 2.44 1.03l1.13 1 1.51-1.34L9.22 8.2C8.2 7.18 6.84 6.62 5.4 6.62 2.42 6.62 0 9.04 0 12s2.42 5.38 5.4 5.38c1.44 0 2.8-.56 3.77-1.53l2.83-2.5.01.01L13.52 12h-.01l2.69-2.39c.64-.64 1.49-.99 2.4-.99 1.87 0 3.39 1.51 3.39 3.38s-1.52 3.38-3.39 3.38c-.9 0-1.76-.35-2.44-1.03l-1.14-1.01-1.51 1.34 1.27 1.12c1.02 1.01 2.37 1.57 3.82 1.57 2.98 0 5.4-2.41 5.4-5.38s-2.42-5.38-5.4-5.38z"/></svg>on any track to start a radio session.</p>
+          </div>
+        </div>
+        <div id="radio-active" class="hidden">
+          <div id="radio-seed"></div>
+          <h3 style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:20px 0 12px">Up next</h3>
+          <div id="radio-list" class="track-list"></div>
+        </div>
+      </div>
+
+      <div id="view-history" class="view hidden">
+        <h2>My Tracks</h2>
+        <div id="history-list" class="track-list"></div>
+      </div>
+
+      <div id="view-profile" class="view hidden"><div id="profile-content"></div></div>
+
+      <div id="view-stations" class="view hidden">
+        <h2>Stations</h2>
+        <div id="stations-list" class="station-list"></div>
+      </div>
+
+      <div id="view-following" class="view hidden">
+        <h2>Following</h2>
+        <div id="following-list" class="track-list"></div>
+      </div>
+
+      <div id="view-who-to-follow" class="view hidden">
+        <h2>Who to follow</h2>
+        <div id="who-list" class="track-list"></div>
+      </div>
+
+      <div id="view-detail" class="view hidden">
+        <div id="detail-header">
+          <img id="detail-artwork" />
+          <div style="flex:1;min-width:0">
+            <p id="detail-type"></p>
+            <h2 id="detail-title"></h2>
+            <p id="detail-sub"></p>
+            <div style="display:flex;gap:10px;align-items:center;margin-top:14px;flex-wrap:wrap">
+              <button id="detail-play-all">&#9654; Play All</button>
+              <button id="detail-copy-link" class="btn-sm" title="Copy link"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button>
+            </div>
+          </div>
+        </div>
+        <div id="detail-list" class="track-list"></div>
+        <button id="detail-load-more" class="btn-more hidden">Load more</button>
+      </div>
+
+      <div id="view-search" class="view hidden">
+        <h2>Search Results</h2>
+        <div class="search-tabs">
+          <button class="tab active" data-kind="tracks">Tracks</button>
+          <button class="tab" data-kind="albums">Albums</button>
+          <button class="tab" data-kind="playlists">Playlists</button>
+          <button class="tab" data-kind="users">People</button>
+        </div>
+        <div id="search-results" class="track-list"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Player bar -->
+  <div id="player-bar" class="hidden">
+  <!-- Now-playing card -->
+  <div id="player-track">
+    <div class="art-placeholder">
+      <svg viewBox="0 0 32.5 14.126" xmlns="http://www.w3.org/2000/svg">
+        <mask id="plus-cutout-ph" maskUnits="userSpaceOnUse" x="0" y="0" width="32.5" height="14.126">
+          <rect x="0" y="0" width="32.5" height="14.126" fill="#fff"/>
+          <rect x="21.3" y="7.3" width="5.6" height="1.3" rx="0.35" fill="#000"/>
+          <rect x="23.45" y="5.15" width="1.3" height="5.6" rx="0.35" fill="#000"/>
+        </mask>
+          <path mask="url(#plus-cutout-ph)" d="M0.2,8.5L0,10.3l0.2,1.8c0,0.1,0.1,0.1,0.1,0.1c0.1,0,0.1-0.1,0.1-0.1l0.3-1.8L0.4,8.5c0-0.1-0.1-0.1-0.1-0.1S0.2,8.4,0.2,8.5 M1.4,7.4l-0.3,2.9l0.3,2.9c0,0.1,0.1,0.1,0.1,0.1c0.1,0,0.1-0.1,0.1-0.1L2,10.3L1.6,7.4c0-0.1-0.1-0.1-0.1-0.1c0,0,0,0,0,0C1.5,7.3,1.4,7.4,1.4,7.4 M5.2,7L5,10.3l0.2,3.5c0,0.1,0.1,0.2,0.2,0.2s0.2-0.1,0.2-0.2L6,10.3L5.7,7c0-0.1-0.1-0.2-0.2-0.2C5.3,6.8,5.2,6.9,5.2,7 M2.7,6.8l-0.3,3.5l0.3,3.3c0,0.1,0.1,0.2,0.2,0.2c0,0,0.1-0.1,0.1-0.2l0.3-3.3L3,6.8c0-0.1-0.1-0.2-0.2-0.2C2.8,6.7,2.7,6.7,2.7,6.8 M3.9,6.7l-0.3,3.6l0.3,3.4c0,0.1,0.1,0.2,0.2,0.2s0.2-0.1,0.2-0.2l0.3-3.4L4.3,6.7c0-0.1-0.1-0.2-0.2-0.2S4,6.6,3.9,6.7 M6.5,4.9l-0.3,5.4l0.3,3.5c0,0.1,0.1,0.2,0.2,0.2C6.9,14,7,13.9,7,13.8l0.3-3.5L7,4.9c0-0.1-0.1-0.2-0.2-0.2C6.6,4.7,6.5,4.8,6.5,4.9 M7.8,3.7l-0.2,6.6l0.2,3.5c0,0.2,0.1,0.3,0.3,0.3c0.1,0,0.3-0.1,0.3-0.3l0.3-3.5L8.4,3.7c0-0.2-0.1-0.3-0.3-0.3C7.9,3.4,7.8,3.5,7.8,3.7 M13.1,3.4l-0.2,6.9l0.2,3.3c0,0.2,0.2,0.4,0.4,0.4s0.4-0.2,0.4-0.4l0.2-3.3l-0.2-7c0-0.2-0.2-0.4-0.4-0.4C13.2,3,13.1,3.1,13.1,3.4 M9.1,3.1l-0.2,7.2l0.2,3.4c0,0.2,0.1,0.3,0.3,0.3c0.2,0,0.3-0.1,0.3-0.3l0.2-3.4L9.7,3.1c0-0.2-0.1-0.3-0.3-0.3C9.2,2.8,9.1,3,9.1,3.1 M11.7,3.1l-0.2,7.2l0.2,3.4c0,0.2,0.2,0.4,0.4,0.4c0.2,0,0.4-0.2,0.4-0.4l0.2-3.4l-0.2-7.2c0-0.2-0.2-0.4-0.4-0.4C11.9,2.7,11.7,2.9,11.7,3.1 M10.4,2.9l-0.2,7.4l0.2,3.4c0,0.2,0.1,0.3,0.3,0.3s0.3-0.1,0.3-0.3l0.2-3.4L11,2.9c0-0.2-0.2-0.3-0.3-0.3C10.6,2.6,10.4,2.7,10.4,2.9 M14.4,2l-0.2,8.3l0.2,3.3c0,0.2,0.2,0.4,0.4,0.4s0.4-0.2,0.4-0.4l0.2-3.3L15.2,2c0-0.2-0.2-0.4-0.4-0.4S14.4,1.8,14.4,2 M15.8,1.3l-0.2,9l0.2,3.3c0,0.2,0.2,0.4,0.4,0.4c0.2,0,0.4-0.2,0.4-0.4l0.2-3.3l-0.2-9c0-0.2-0.2-0.4-0.4-0.4c0,0-0.1,0-0.1,0C15.9,0.9,15.8,1.1,15.8,1.3 M17.4,0.4C17.1,0.5,17,0.6,17,0.9v12.7c0,0.2,0.2,0.4,0.4,0.5h11.1c2.2,0,4-1.8,4-4c0-2.2-1.8-4-4-4c-0.5,0-1.1,0.1-1.5,0.3C26.7,2.8,23.7,0,20,0c-0.2,0-0.3,0-0.5,0C18.8,0,18.1,0.2,17.4,0.4"/>
+         </svg>
+        <img id="player-artwork" alt="" draggable="false" oncontextmenu="return false;" />
+      </div>
+      <div id="player-meta">
+        <span id="player-title"></span>
+        <span id="player-artist"></span>
+      </div>
+      <button id="btn-like-current" class="player-btn player-btn-sm" title="Like">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      </button>
+      <span id="player-go-warning" class="go-warning hidden" title="SoundCloud Go+ required">Preview only</span>
+    </div>
+    <!-- Center: controls + progress -->
+    <div id="player-controls">
+      <button id="btn-shuffle" class="player-btn player-btn-sm" title="Shuffle">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M10.59 9.17 5.41 4 4 5.41l5.17 5.17 1.42-1.41zM14.5 4l2.04 2.04L4 18.59 5.41 20 17.96 7.46 20 9.5V4h-5.5zm.33 9.41-1.41 1.41 3.13 3.13L14.5 20H20v-5.5l-2.04 2.04-3.13-3.13z"/></svg>
+      </button>
+      <button id="btn-prev" class="player-btn" title="Previous">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
+      </button>
+      <button id="btn-play" class="player-btn player-btn-play" title="Play/Pause">
+        <svg id="icon-play"  width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        <svg id="icon-pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" class="hidden"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+      </button>
+      <button id="btn-next" class="player-btn" title="Next">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m6 18 8.5-6L6 6v12zM16 6v12h2V6z"/></svg>
+      </button>
+      <button id="btn-repeat" class="player-btn player-btn-sm" title="Repeat">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/></svg>
+      </button>
+      <button id="btn-autoplay" class="player-btn player-btn-sm" title="Autoplay">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.6 6.62c-1.44 0-2.8.56-3.77 1.53L12 10.66 10.48 12h.01L7.8 14.39c-.64.64-1.49.99-2.4.99-1.87 0-3.39-1.51-3.39-3.38S3.53 8.62 5.4 8.62c.91 0 1.76.35 2.44 1.03l1.13 1 1.51-1.34L9.22 8.2C8.2 7.18 6.84 6.62 5.4 6.62 2.42 6.62 0 9.04 0 12s2.42 5.38 5.4 5.38c1.44 0 2.8-.56 3.77-1.53l2.83-2.5.01.01L13.52 12h-.01l2.69-2.39c.64-.64 1.49-.99 2.4-.99 1.87 0 3.39 1.51 3.39 3.38s-1.52 3.38-3.39 3.38c-.9 0-1.76-.35-2.44-1.03l-1.14-1.01-1.51 1.34 1.27 1.12c1.02 1.01 2.37 1.57 3.82 1.57 2.98 0 5.4-2.41 5.4-5.38s-2.42-5.38-5.4-5.38z"/></svg>
+      </button>
+    </div>
+
+    <span id="time-current">0:00</span>
+    <div id="progress-wrap"><canvas id="waveform"></canvas><input id="progress" type="range" min="0" max="100" value="0" /></div>
+    <span id="time-total">0:00</span>
+
+    <!-- Right: volume + queue + menu -->
+    <div id="volume-wrap">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
+      <input id="volume" type="range" min="0" max="1" step="0.01" value="0.8" />
+      <button id="btn-queue" class="player-btn player-btn-sm" title="Queue">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z"/></svg>
+      </button>
+      <button id="btn-player-menu" class="player-btn player-btn-sm" title="More">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+          <circle cx="5" cy="12" r="2.5"/>
+          <circle cx="12" cy="12" r="2.5"/>
+          <circle cx="19" cy="12" r="2.5"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Queue panel -->
+  <div id="queue-panel" class="hidden">
+    <div id="queue-panel-header">
+      <span id="queue-title">Queue</span>
+      <div style="display:flex;gap:4px;align-items:center">
+        <button id="btn-queue-clear" class="player-btn player-btn-sm" style="font-size:11px;">Clear</button>
+        <button id="btn-queue-close" class="player-btn player-btn-sm">&#10005;</button>
+      </div>
+    </div>
+    <div id="queue-list"></div>
+  </div>
+
+  <!-- Track context menu -->
+  <div id="track-menu" class="track-menu hidden">
+    <button id="menu-go-track"     class="track-menu-item">Go to Track Page</button>
+    <button id="menu-next-up"      class="track-menu-item">Add to Next up</button>
+    <button id="menu-add-playlist" class="track-menu-item">Add to Playlist</button>
+    <button id="menu-station"      class="track-menu-item">Station</button>
+    <button id="menu-copy-link"    class="track-menu-item">Copy Link</button>
+  </div>
+  <div id="playlist-picker" class="track-menu hidden"></div>
+
+  <!-- Playlist context menu -->
+  <div id="playlist-menu" class="track-menu hidden">
+    <button id="pmenu-edit"   class="track-menu-item">Edit / Rename</button>
+    <button id="pmenu-delete" class="track-menu-item" style="color:#dc2626">Delete</button>
+    <button id="pmenu-copy"   class="track-menu-item">Copy Link</button>
+  </div>
+
+  <!-- Create/Edit Playlist modal -->
+  <div id="playlist-modal-overlay" class="modal-overlay">
+    <div class="modal-panel" style="width:400px">
+      <div class="modal-header"><h2 id="playlist-modal-title">Create Playlist</h2></div>
+      <div style="padding:16px 24px">
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <label style="font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em">Title</label>
+          <input id="playlist-modal-name" class="setting-input" type="text" placeholder="My Playlist" />
+          <label class="setting-row" style="padding:0">
+            <span style="font-size:13px">Public</span>
+            <input id="playlist-modal-public" type="checkbox" />
+          </label>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="playlist-modal-cancel" class="btn-sm">Cancel</button>
+        <button id="playlist-modal-submit" class="btn-sm" style="background:var(--ink);color:white;border-color:var(--ink)">Create</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete Playlist confirmation -->
+  <div id="delete-confirm-overlay" class="modal-overlay">
+    <div class="modal-panel" style="width:360px">
+      <div class="modal-header"><h2>Delete Playlist</h2></div>
+      <div style="padding:16px 24px">
+        <p id="delete-confirm-text" style="font-size:13px;color:var(--ink-2)">Are you sure? This cannot be undone.</p>
+      </div>
+      <div class="modal-footer">
+        <button id="delete-confirm-cancel" class="btn-sm">Cancel</button>
+        <button id="delete-confirm-ok" class="btn-sm" style="color:#dc2626">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add to Playlist Modal -->
+  <div id="add-to-playlist-overlay" class="modal-overlay">
+    <div class="add-playlist-modal">
+      <div class="add-playlist-header">
+        <div class="add-playlist-tabs">
+          <button id="tab-add-playlist" class="add-playlist-tab active">Add to playlist</button>
+          <button id="tab-create-playlist" class="add-playlist-tab">Create a playlist</button>
+        </div>
+        <button id="close-add-playlist" class="modal-close-btn">&times;</button>
+      </div>
+
+      <div id="add-playlist-content">
+        <div class="add-playlist-search">
+          <input id="playlist-filter" type="text" placeholder="Filter playlists" />
+        </div>
+        <div id="playlist-list-container"></div>
+      </div>
+
+      <div id="create-playlist-content" class="hidden">
+        <div style="padding:24px;max-width:500px;margin:0 auto">
+          <div style="display:flex;flex-direction:column;gap:16px">
+            <div>
+              <label style="font-size:12px;font-weight:600;color:var(--text2);display:block;margin-bottom:8px">Playlist title</label>
+              <input id="new-playlist-name" class="setting-input" type="text" placeholder="My new playlist" style="width:100%" />
+            </div>
+            <label class="setting-row" style="padding:0">
+              <span style="font-size:14px">Make public</span>
+              <input id="new-playlist-public" type="checkbox" />
+            </label>
+            <div style="display:flex;gap:12px;margin-top:8px">
+              <button id="cancel-new-playlist" class="btn-sm">Cancel</button>
+              <button id="save-new-playlist" class="btn-sm" style="background:var(--ink);color:white;border-color:var(--ink)">Create playlist</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Themes overlay -->
+  <div id="themes-overlay" class="modal-overlay">
+    <div id="themes-panel" class="modal-panel">
+      <div class="modal-header"><h2>Themes</h2></div>
+      <div id="themes-panel-list" class="themes-list" style="padding:12px 16px;overflow-y:auto"></div>
+      <div class="modal-footer">
+        <button id="themes-create-btn"  class="btn-sm">Create Theme…</button>
+        <button id="themes-load-btn"    class="btn-sm">Load CSS…</button>
+        <button id="themes-default-btn" class="btn-sm">Default</button>
+        <button id="themes-close-btn"   class="btn-sm">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Theme Creator overlay -->
+  <div id="theme-creator-overlay" class="modal-overlay">
+    <div id="theme-creator-panel" class="modal-panel" style="width:980px">
+      <div class="modal-header" style="display:flex;justify-content:space-between;align-items:center">
+        <h2>Create New Theme</h2>
+        <button id="tc-close-btn" class="titlebar-btn">✕</button>
+      </div>
+      <div style="padding:14px 24px;display:flex;align-items:center;gap:12px">
+        <span style="font-size:13px;color:var(--ink-2)">Theme Name</span>
+        <input id="tc-name" type="text" class="setting-input" placeholder="My Awesome Theme" style="flex:1">
+      </div>
+      <div style="display:flex;gap:0;border-top:1px solid var(--line)">
+        <div style="width:50%;border-right:1px solid var(--line);display:flex;flex-direction:column">
+          <div class="settings-tabs" style="padding:14px 16px 0">
+            <button class="tc-tab settings-tab active" data-tab="colors">UI Colors</button>
+            <button class="tc-tab settings-tab" data-tab="typography">Typography</button>
+            <button class="tc-tab settings-tab" data-tab="corners">Corners</button>
+          </div>
+          <div style="flex:1;overflow-y:auto;padding:14px 16px">
+            <div class="tc-tab-content active" data-tab="colors">
+              <div id="tc-color-list"></div>
+              <div style="display:flex;gap:8px;margin-top:12px">
+                <button id="tc-import-btn" class="btn-sm">⬆ Import JSON</button>
+                <button id="tc-export-btn" class="btn-sm">⬇ Export JSON</button>
+              </div>
+            </div>
+            <div class="tc-tab-content" data-tab="typography" style="display:none">
+              <div id="tc-font-grid"></div>
+              <div style="display:flex;gap:8px;margin-top:12px">
+                <button id="tc-load-font-btn" class="btn-sm">Load Font File…</button>
+                <input id="tc-gfont-input" type="text" class="setting-input" placeholder="Google Font name, e.g. Figtree" style="flex:1">
+                <button id="tc-gfont-add-btn" class="btn-sm">Add</button>
+              </div>
+            </div>
+            <div class="tc-tab-content" data-tab="corners" style="display:none">
+              <div id="tc-corners"></div>
+              <div id="tc-corner-presets" style="display:flex;gap:8px;margin-top:12px"></div>
+            </div>
+          </div>
+        </div>
+        <div style="width:50%;padding:20px;background:var(--surface-2);display:flex;flex-direction:column;gap:12px">
+          <div style="font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.08em">Preview</div>
+          <div id="tc-preview-win" style="background:white;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden">
+            <div class="pv-titlebar" style="display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line)">
+              <div class="pv-dots" style="display:flex;gap:5px">
+                <span class="pv-dot pv-dot-r" style="width:10px;height:10px;border-radius:50%;background:#ff5f57"></span>
+                <span class="pv-dot pv-dot-y" style="width:10px;height:10px;border-radius:50%;background:#febc2e"></span>
+                <span class="pv-dot pv-dot-g" style="width:10px;height:10px;border-radius:50%;background:#28c840"></span>
+              </div>
+              <span class="pv-titlebar-name" style="font-size:11px;color:var(--muted)">CrossSound</span>
+            </div>
+            <div class="pv-body" id="pv-body" style="padding:14px;display:flex;flex-direction:column;gap:10px">
+              <div class="pv-nav-item pv-nav-active" id="pv-nav-active" style="font-size:13px;font-weight:600">▶ Home</div>
+              <div class="pv-nav-item" id="pv-nav-inactive" style="font-size:13px;color:var(--muted)">Discover</div>
+              <div class="pv-divider" id="pv-divider" style="border-top:1px solid var(--line)"></div>
+              <div class="pv-track" id="pv-track" style="display:flex;gap:10px;align-items:center">
+                <div class="pv-art" id="pv-art" style="width:36px;height:36px;border-radius:6px;background:linear-gradient(135deg,#ff8a3d,#ff5500)"></div>
+                <div>
+                  <div class="pv-track-title" id="pv-track-title" style="font-size:13px;font-weight:600">Track Title</div>
+                  <div class="pv-track-artist" id="pv-track-artist" style="font-size:11px;color:var(--muted)">Artist Name</div>
+                </div>
+              </div>
+              <div style="display:flex;gap:6px;align-items:center">
+                <button class="pv-btn" id="pv-btn" style="background:var(--ink);color:white;border:none;padding:5px 12px;border-radius:999px;font-size:12px">Primary</button>
+                <button class="pv-btn-secondary" id="pv-btn-secondary" class="btn-sm" style="background:white;border:1px solid var(--line-strong);padding:5px 12px;border-radius:999px;font-size:12px">Secondary</button>
+                <button class="pv-btn-disabled" id="pv-btn-disabled" class="btn-sm" style="background:white;border:1px solid var(--line-strong);padding:5px 12px;border-radius:999px;font-size:12px">Disabled</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="tc-cancel-btn" class="btn-sm">Cancel</button>
+        <button id="tc-save-btn" class="btn-sm" style="background:var(--ink);color:white;border-color:var(--ink)">Create Theme</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings overlay -->
+  <div id="settings-overlay" class="modal-overlay">
+    <div id="settings-panel" class="modal-panel" tabindex="-1" style="width:680px">
+      <div class="modal-header"><h2>Settings</h2></div>
+
+      <div class="settings-tabs">
+        <button class="settings-tab active" data-tab="tab-notifications">Notifications</button>
+        <button class="settings-tab" data-tab="tab-hotkeys">Hotkeys</button>
+        <button class="settings-tab" data-tab="tab-connections">Connections</button>
+        <button class="settings-tab" data-tab="tab-tor">Tor</button>
+      </div>
+
+      <!-- Notifications -->
+      <div id="tab-notifications" class="settings-tab-content active">
+        <label class="setting-row">
+          <span>Enable Notifications</span>
+          <input type="checkbox" id="setting-notifications" />
+        </label>
+        <div id="notif-types" style="padding-left:8px">
+          <p class="setting-section-label">Notification types</p>
+          <label class="setting-row"><span>Now playing</span><input type="checkbox" id="notif-nowPlaying" /></label>
+          <label class="setting-row"><span>Paused</span><input type="checkbox" id="notif-paused" /></label>
+          <label class="setting-row"><span>Liked</span><input type="checkbox" id="notif-liked" /></label>
+          <label class="setting-row"><span>Unliked</span><input type="checkbox" id="notif-unliked" /></label>
+          <label class="setting-row"><span>Verification required</span><input type="checkbox" id="notif-verificationRequired" /></label>
+          <label class="setting-row"><span>Tor started</span><input type="checkbox" id="notif-torStarted" /></label>
+          <label class="setting-row"><span>Tor stopped</span><input type="checkbox" id="notif-torStopped" /></label>
+          <label class="setting-row"><span>Tor crashed</span><input type="checkbox" id="notif-torCrashed" /></label>
+        </div>
+      </div>
+
+      <!-- Hotkeys -->
+      <div id="tab-hotkeys" class="settings-tab-content">
+        <p class="setting-section-label">Global keyboard shortcuts</p>
+        <div class="setting-row"><span>Play / Pause</span><div style="display:flex;gap:4px"><input type="text" id="hotkey-playpause" class="setting-input" placeholder="Click to set…" readonly style="width:170px;font-family:monospace;cursor:pointer"/><button class="hotkey-clear btn-sm" data-target="hotkey-playpause">✕</button></div></div>
+        <div class="setting-row"><span>Next track</span><div style="display:flex;gap:4px"><input type="text" id="hotkey-next" class="setting-input" placeholder="Click to set…" readonly style="width:170px;font-family:monospace;cursor:pointer"/><button class="hotkey-clear btn-sm" data-target="hotkey-next">✕</button></div></div>
+        <div class="setting-row"><span>Previous track</span><div style="display:flex;gap:4px"><input type="text" id="hotkey-previous" class="setting-input" placeholder="Click to set…" readonly style="width:170px;font-family:monospace;cursor:pointer"/><button class="hotkey-clear btn-sm" data-target="hotkey-previous">✕</button></div></div>
+        <div class="setting-row"><span>Like / Unlike</span><div style="display:flex;gap:4px"><input type="text" id="hotkey-like" class="setting-input" placeholder="Click to set…" readonly style="width:170px;font-family:monospace;cursor:pointer"/><button class="hotkey-clear btn-sm" data-target="hotkey-like">✕</button></div></div>
+        <div class="setting-row"><span>New Tor circuit</span><div style="display:flex;gap:4px"><input type="text" id="hotkey-newcircuit" class="setting-input" placeholder="Click to set…" readonly style="width:170px;font-family:monospace;cursor:pointer"/><button class="hotkey-clear btn-sm" data-target="hotkey-newcircuit">✕</button></div></div>
+        <div class="setting-row"><span>Toggle Tor</span><div style="display:flex;gap:4px"><input type="text" id="hotkey-toggletor" class="setting-input" placeholder="Click to set…" readonly style="width:170px;font-family:monospace;cursor:pointer"/><button class="hotkey-clear btn-sm" data-target="hotkey-toggletor">✕</button></div></div>
+      </div>
+
+      <!-- Connections -->
+      <div id="tab-connections" class="settings-tab-content">
+        <p class="setting-section-label">SoundCloud Account</p>
+        <div id="sc-add-session" class="hidden">
+          <p class="setting-hint">You're signed in with SoundCloud (V1). Add a browser session to unlock Discover, Mixes, and Recently Played.</p>
+          <button id="btn-settings-session-extract" class="btn-sm">Auto-extract from browser</button>
+          <p id="settings-session-status" class="setting-hint" style="display:none"></p>
+          <div class="setting-row"><span>OAuth Token</span><input id="settings-input-oauth" type="text" class="setting-input" /></div>
+          <div class="setting-row"><span>Client ID</span><input id="settings-input-cid" type="text" class="setting-input" /></div>
+          <button id="btn-settings-session-save" class="btn-sm">Add Session</button>
+          <details style="margin-top:10px;font-size:12px;color:var(--muted)">
+            <summary style="cursor:pointer;user-select:none">How to get these?</summary>
+            <div style="margin-top:8px;line-height:1.55">
+              <p style="margin:0 0 6px"><strong>Desktop:</strong> Open SoundCloud in your browser, open DevTools console (F12), and run:</p>
+              <code style="display:block;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius-sm);padding:8px 10px;font-size:11px;font-family:ui-monospace,monospace;word-break:break-all;user-select:text;cursor:text;color:var(--ink-2)">(()=&gt;{const t=document.cookie.split('; ').find(c=&gt;c.startsWith('oauth_token='))?.split('=')[1];const cid=performance.getEntriesByType('resource').map(r=&gt;{try{return new URL(r.name).searchParams.get('client_id')}catch{}}).find(Boolean);copy(JSON.stringify({oauth_token:t,client_id:cid}));console.log('Copied!',{oauth_token:t,client_id:cid})})()</code>
+              <p style="margin:8px 0 0"><strong>Android:</strong> Tap "Open SoundCloud to log in", log in there, then come back and paste your credentials above.</p>
+            </div>
+          </details>
+        </div>
+        <div id="sc-add-pkce" class="hidden">
+          <p class="setting-hint">You're signed in with a browser session (V2). Sign in with SoundCloud to unlock likes, playlists, and follow actions.</p>
+          <button id="btn-settings-pkce-login" class="btn-sm">Sign in with SoundCloud</button>
+        </div>
+        <div id="sc-both-connected" class="hidden">
+          <p class="setting-hint">Both V1 and V2 are connected.</p>
+          <button id="btn-settings-session-remove" class="btn-sm" style="color:#dc2626">Remove V2 session</button>
+        </div>
+
+        <p class="setting-section-label" style="margin-top:18px">SoundCloud Session</p>
+        <p class="setting-hint">Paste your browser session to unlock additional playback features.</p>
+        <div class="setting-row"><span>OAuth Token</span><input type="text" id="settings-sc-oauth" class="setting-input" /></div>
+        <div class="setting-row"><span>Client ID</span><input type="text" id="settings-sc-cid" class="setting-input" /></div>
+        <div class="setting-row" style="justify-content:flex-end;gap:8px">
+          <button id="btn-sc-session-clear" class="btn-sm">Clear</button>
+          <button id="btn-sc-session-save" class="btn-sm">Save Session</button>
+        </div>
+        <details style="margin-top:4px;font-size:12px;color:var(--muted)">
+          <summary style="cursor:pointer;user-select:none">How to get these?</summary>
+          <div style="margin-top:8px;line-height:1.55">
+            <p style="margin:0 0 6px">Open SoundCloud in Firefox, open DevTools console (F12), and run:</p>
+            <code style="display:block;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius-sm);padding:8px 10px;font-size:11px;font-family:ui-monospace,monospace;word-break:break-all;user-select:text;cursor:text;color:var(--ink-2)">(()=&gt;{const t=document.cookie.split('; ').find(c=&gt;c.startsWith('oauth_token='))?.split('=')[1];const cid=performance.getEntriesByType('resource').map(r=&gt;{try{return new URL(r.name).searchParams.get('client_id')}catch{}}).find(Boolean);copy(JSON.stringify({oauth_token:t,client_id:cid}));console.log('Copied!',{oauth_token:t,client_id:cid})})()</code>
+          </div>
+        </details>
+
+        <p class="setting-section-label" style="margin-top:18px">Discord Rich Presence</p>
+        <label class="setting-row"><span>Enable Discord RPC</span><input type="checkbox" id="setting-discord-rpc" /></label>
+
+        <p class="setting-section-label" style="margin-top:18px">Last.FM Scrobbling</p>
+        <label class="setting-row"><span>Enable Last.FM</span><input type="checkbox" id="setting-lastfm-enabled" /></label>
+        <div class="setting-row"><span>API Key</span><input type="text" id="setting-lastfm-api-key" class="setting-input" /></div>
+        <div class="setting-row"><span>API Secret</span><input type="text" id="setting-lastfm-api-secret" class="setting-input" /></div>
+        <div id="lastfm-auth-status" style="font-size:13px;color:#22c55e;margin:6px 0;min-height:16px"></div>
+        <div id="lastfm-auth-actions"></div>
+        <div id="lastfm-complete-auth" style="display:none;margin-top:8px">
+          <p class="setting-hint">Authorize in your browser, then click below.</p>
+          <button id="lastfm-complete-btn" class="btn-sm">Complete auth</button>
+        </div>
+
+        <p class="setting-section-label" style="margin-top:18px">Tuneshine</p>
+        <label class="setting-row"><span>Mirror now-playing to Tuneshine</span><input type="checkbox" id="setting-tuneshine-enabled" /></label>
+        <div id="tuneshine-actions" style="margin-top:8px"></div>
+        <div id="tuneshine-devices" style="margin-top:8px"></div>
+      </div>
+
+      <!-- Tor -->
+      <div id="tab-tor" class="settings-tab-content">
+        <label class="setting-row">
+          <span>Route traffic through Tor</span>
+          <input type="checkbox" id="setting-tor" />
+        </label>
+        <div id="tor-download-row" style="display:none;align-items:center;gap:8px;margin-top:8px">
+          <button id="tor-download-btn" class="btn-sm">Download Standalone Tor</button>
+          <span id="tor-download-status" class="setting-hint"></span>
+        </div>
+        <div id="tor-process-row" style="display:none;align-items:center;gap:8px;margin-top:8px">
+          <button id="tor-start-btn" class="btn-sm">Start Tor</button>
+          <button id="tor-stop-btn"  class="btn-sm" style="display:none">Stop Tor</button>
+          <span   id="tor-run-status" style="font-size:12px;color:#22c55e"></span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;margin-top:12px">
+          <button id="tor-new-identity" class="btn-sm">New Circuit / Identity</button>
+          <span class="setting-hint">Forces a new Tor path</span>
+        </div>
+        <p class="setting-section-label" style="margin-top:18px">Exit Nodes</p>
+        <input type="text" id="tor-exit-nodes-input" class="setting-input" placeholder="e.g. C847FE1A10A9D2FBBE6E4D83FDAAD6F9B8B47584" style="width:100%" />
+        <label class="setting-row">
+          <span>StrictNodes (only use selected exit nodes)</span>
+          <input type="checkbox" id="tor-strict-nodes" />
+        </label>
+        <div style="display:flex;gap:8px;margin-top:8px">
+          <button id="tor-save-config" class="btn-sm">Save Config</button>
+          <button id="tor-open-torrc"  class="btn-sm">Open Config File</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;margin-top:8px">
+          <button id="tor-check-ip" class="btn-sm">Check Exit IP</button>
+          <span id="tor-ip-display" style="font-size:12px;color:var(--muted);font-family:monospace"></span>
+        </div>
+        <p class="setting-section-label" style="margin-top:18px">Bridges</p>
+        <div style="display:flex;align-items:center;gap:8px">
+          <span style="font-size:13px">Type</span>
+          <select id="tor-bridge-type" class="setting-input"><option value="none">None</option><option value="obfs4">obfs4</option></select>
+        </div>
+        <div id="tor-bridges-row" style="display:none;margin-top:8px">
+          <textarea id="tor-bridges-input" class="setting-input" rows="4" placeholder="Paste bridge lines here, one per line" style="width:100%"></textarea>
+          <button id="tor-get-bridges" class="btn-sm" style="width:100%;margin-top:6px">Get Bridges from torproject.org</button>
+        </div>
+        <div style="margin-top:14px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+            <span class="setting-section-label" style="margin:0">Tor Log</span>
+            <button id="tor-log-clear" class="btn-sm">Clear</button>
+          </div>
+          <div id="tor-log" class="tor-log"></div>
+        </div>
+      </div>
+
+      <div class="modal-footer" style="justify-content: space-between;">
+        <button id="btn-logout-settings" class="btn-sm">Sign out</button>
+        <div style="display:flex;gap:8px">
+          <button id="settings-cancel" class="btn-sm">Cancel</button>
+          <button id="settings-save"   class="btn-sm">Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <audio id="audio" preload="none"></audio>
+  <audio id="audio-next" preload="none"></audio>
+  <audio id="audio-buf" preload="none"></audio>
+
+  <!--
+    The ♾ "Start radio" button in the player needs to be wired in app.js.
+    Find the block where other player buttons are wired (search for
+    "$('btn-shuffle').addEventListener") and add this line nearby:
+
+        $('btn-radio')?.addEventListener('click', () => {
+          if (state.currentTrack) startRadio(state.currentTrack)
+        })
+  -->
+
+  <script src="hls.min.js"></script>
+  <script src="video.min.js"></script>
+  <script src="videojs-contrib-eme.min.js"></script>
+  <script src="drm.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+{
+  "$schema": "https://schemas.elgato.com/streamdeck/plugins/layout.json",
+  "id": "now-playing",
+  "items": [
+    {
+      "key": "art",
+      "type": "pixmap",
+      "rect": [64, 8, 72, 72],
+      "zOrder": 0
+    },
+    {
+      "key": "title",
+      "type": "text",
+      "rect": [8, 30, 184, 40],
+      "font": { "size": 15, "weight": 600 },
+      "alignment": "center",
+      "text-overflow": "ellipsis",
+      "zOrder": 1
+    },
+    {
+      "key": "timer",
+      "type": "text",
+      "rect": [96, 30, 96, 40],
+      "font": { "size": 18, "weight": 600 },
+      "alignment": "right",
+      "zOrder": 2
+    },
+    {
+      "key": "progress",
+      "type": "bar",
+      "rect": [0, 86, 200, 8],
+      "range": { "min": 0, "max": 100 },
+      "value": 0,
+      "border_w": 0,
+      "subtype": 0,
+      "bar_fill_c": "#1db954",
+      "bar_bg_c": "#2a2a2a"
+    }
+  ]
+}

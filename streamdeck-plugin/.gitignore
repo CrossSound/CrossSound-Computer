@@ -1,0 +1,5 @@
+node_modules/
+com.redlintu16.crosssound.sdPlugin/bin/
+com.redlintu16.crosssound.sdPlugin/imgs/
+*.log
+*.streamDeckPlugin
