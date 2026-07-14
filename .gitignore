@@ -1,0 +1,14 @@
+node_modules/
+dist/
+android/
+.env
+*.js.map
+src/api/credentials.ts
+out/
+capacitor.config.json
+*.zip
+*.bat
+*.cmd
+*.sh
+New/.env.keys
+*.log

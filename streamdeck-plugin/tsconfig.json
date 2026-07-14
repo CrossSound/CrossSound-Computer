@@ -1,0 +1,12 @@
+{
+	"extends": "@tsconfig/node20/tsconfig.json",
+	"compilerOptions": {
+		"module": "ES2022",
+		"moduleResolution": "Bundler",
+		"target": "ES2022",
+		"outDir": "com.redlintu16.crosssound.sdPlugin/bin",
+		"rootDir": "src",
+		"sourceMap": true
+	},
+	"include": ["src/**/*"]
+}

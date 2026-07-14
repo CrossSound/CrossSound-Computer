@@ -1,0 +1,5 @@
+# Public branch: keep the committed DRM stubs when merging from the private
+# branch, so the real Widevine code never lands in the public repo.
+# Requires the local merge driver: `git config merge.ours.driver true`
+src/ui/drm.js merge=ours
+src/electron/drm.ts merge=ours

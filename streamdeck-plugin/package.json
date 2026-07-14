@@ -1,0 +1,28 @@
+{
+	"name": "com.redlintu16.crosssound",
+	"version": "1.0.0",
+	"description": "Control CrossSound from an Elgato Stream Deck (+).",
+	"author": "RedLintu16",
+	"type": "module",
+	"scripts": {
+		"icons": "node scripts/gen-icons.mjs",
+		"build": "npm run icons && rollup -c",
+		"watch": "rollup -c -w --watch.onEnd=\"npx @elgato/cli restart com.redlintu16.crosssound\"",
+		"link": "npx @elgato/cli link com.redlintu16.crosssound.sdPlugin",
+		"restart": "npx @elgato/cli restart com.redlintu16.crosssound",
+		"validate": "npx @elgato/cli validate com.redlintu16.crosssound.sdPlugin"
+	},
+	"dependencies": {
+		"@elgato/streamdeck": "^1.0.0"
+	},
+	"devDependencies": {
+		"@rollup/plugin-commonjs": "^28.0.0",
+		"@rollup/plugin-node-resolve": "^16.0.0",
+		"@rollup/plugin-typescript": "^12.1.0",
+		"@tsconfig/node20": "^20.1.4",
+		"@types/node": "20.14.0",
+		"rollup": "^4.24.0",
+		"tslib": "^2.7.0",
+		"typescript": "^5.6.0"
+	}
+}

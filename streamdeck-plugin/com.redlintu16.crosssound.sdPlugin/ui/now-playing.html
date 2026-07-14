@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Now Playing</title>
+	<style>
+		body { margin: 0; padding: 12px; font: 13px/1.4 -apple-system, "Segoe UI", sans-serif;
+		       color: #d8d8d8; background: #2d2d2d; }
+		.row { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+		label { flex: 0 0 128px; text-align: right; color: #969696; }
+		select { flex: 1; background: #3d3d3d; color: #d8d8d8; border: 1px solid #4d4d4d;
+		         border-radius: 4px; padding: 5px 6px; }
+		.hint { color: #7a7a7a; font-size: 12px; margin: 0; }
+		code { background: #1f1f1f; padding: 1px 4px; border-radius: 3px; }
+	</style>
+</head>
+<body>
+	<div class="row">
+		<label for="position">Touch-strip slot</label>
+		<select id="position">
+			<option value="">Auto (detect from dial)</option>
+			<option value="1">1 — far left</option>
+			<option value="2">2</option>
+			<option value="3">3</option>
+			<option value="4">4 — far right</option>
+		</select>
+	</div>
+	<p class="hint">Drop <b>Now Playing</b> onto all four dials for a full-width progress bar.
+	Leave this on <b>Auto</b>; only pick a number if the bar segments render out of order.</p>
+
+	<script>
+		let ws = null;
+		let uuid = "";
+		let settings = {};
+		const sel = document.getElementById("position");
+
+		// Called by the Stream Deck app when the Property Inspector loads.
+		window.connectElgatoStreamDeckSocket = function (port, inUUID, registerEvent, _info, actionInfo) {
+			uuid = inUUID;
+			try { settings = (JSON.parse(actionInfo).payload || {}).settings || {}; } catch (_) { settings = {}; }
+			sel.value = settings.position || "";
+
+			ws = new WebSocket("ws://127.0.0.1:" + port);
+			ws.onopen = function () {
+				ws.send(JSON.stringify({ event: registerEvent, uuid: inUUID }));
+			};
+			ws.onmessage = function (e) {
+				const msg = JSON.parse(e.data);
+				if (msg.event === "didReceiveSettings") {
+					settings = (msg.payload || {}).settings || {};
+					sel.value = settings.position || "";
+				}
+			};
+		};
+
+		sel.addEventListener("change", function () {
+			settings.position = sel.value;
+			if (ws && ws.readyState === WebSocket.OPEN) {
+				ws.send(JSON.stringify({ event: "setSettings", context: uuid, payload: settings }));
+			}
+		});
+	</script>
+</body>
+</html>
